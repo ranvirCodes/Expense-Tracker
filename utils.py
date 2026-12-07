@@ -11,9 +11,20 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-# When true, an OTP that could not be emailed is shown on screen instead.
-# Leave it off outside local development.
-DEBUG = os.getenv("DEBUG", "false").lower() == "true"
+def get_config(key, default=None):
+    """Read Streamlit Cloud Secrets, falling back to local .env."""
+    try:
+        value = st.secrets.get(key)
+    except Exception:
+        value = None
+
+    if value is not None and value != "":
+        return value
+
+    return os.getenv(key, default)
+
+
+DEBUG = str(get_config("DEBUG", "false")).lower() == "true"
 
 MAX_OTP_ATTEMPTS = 3
 EMAIL_OTP_VALID_MINUTES = 5
@@ -49,24 +60,30 @@ def generate_otp():
 
 def _send_mail(to_address, subject, body):
     """Send a plain-text email. Returns (sent, error_message)."""
-    sender = os.getenv("EMAIL_SENDER")
-    password = os.getenv("EMAIL_PASSWORD")
+
+    sender = get_config("EMAIL_SENDER")
+    password = get_config("EMAIL_PASSWORD")
+
     if not sender or not password:
-        return False, "Email is not configured. Set EMAIL_SENDER and EMAIL_PASSWORD in .env."
+        return False, (
+            "Email is not configured. "
+            "Set EMAIL_SENDER and EMAIL_PASSWORD in Streamlit Secrets or .env."
+        )
 
     message = MIMEText(body, "plain", "utf-8")
     message["From"] = sender
     message["To"] = to_address
     message["Subject"] = subject
 
-    host = os.getenv("SMTP_SERVER", "smtp.gmail.com")
-    port = int(os.getenv("SMTP_PORT", 587))
+    host = get_config("SMTP_SERVER", "smtp.gmail.com")
+    port = int(get_config("SMTP_PORT", 587))
 
     try:
         with smtplib.SMTP(host, port, timeout=15) as server:
             server.starttls()
             server.login(sender, password)
             server.send_message(message)
+
     except (smtplib.SMTPException, OSError) as error:
         return False, f"Failed to send email: {error}"
 
