@@ -1,35 +1,36 @@
 # Expense Tracker Dashboard
 
-A Python-based Expense Tracker Dashboard built using **Streamlit, SQLite, Pandas, and Plotly**. This application helps users manage their personal expenses, organize spending categories, and visualize their financial activities through interactive charts.
+A Python-based **Expense Tracker Dashboard** built using Streamlit, SQLite, Pandas, and Plotly. This application helps users manage personal expenses, organize spending categories, and visualize their financial activities through interactive charts and graphs.
 
 ## Features
 
 - **User Authentication:** Register and log in securely.
-- **Dashboard:** View an overview of your expense records.
+- **Dashboard:** View an overview of expense records.
 - **Add Expenses:** Record expenses with relevant details.
 - **Manage Expenses:** View, edit, and delete expense records.
 - **Category Management:** Create and manage expense categories.
 - **Data Visualization:** Analyze spending patterns using interactive charts and graphs.
 - **Data Import:** Import expense data from CSV files.
 - **Profile Management:** Update username, email, and password.
-- **Account Management:** Delete your account when required.
-- **Email Utilities:** Includes email-related functionality.
+- **Account Management:** Delete an account when required.
+- **Email Utilities:** Includes email-related functionality for account-related operations.
 
 ## Technologies Used
 
 | Technology | Purpose |
 |---|---|
 | Python | Core programming language |
-| Streamlit | User interface and web application |
+| Streamlit | Web application interface |
 | SQLite | Database management |
 | Pandas | Data processing and analysis |
 | Plotly Express | Interactive charts and visualizations |
 | SMTP | Email functionality |
+| python-dotenv | Environment variable management |
 
 ## Project Structure
 
 ```text
-Expense-Tracker-Dashboard/
+Expense-Tracker/
 │
 ├── app.py
 ├── auth_guard.py
@@ -37,58 +38,79 @@ Expense-Tracker-Dashboard/
 ├── utils.py
 ├── validators.py
 ├── test_email.py
+│
+├── requirements.txt
 ├── .env.example
 ├── .gitignore
+├── README.md
 │
-├── register.py
-├── profile.py
-├── dashboard.py
-├── add_expense.py
-├── expenses.py
-├── categories.py
-├── add_category.py
-└── charts.py
+└── modules/
+    ├── __init__.py
+    ├── register.py
+    ├── profile.py
+    ├── dashboard.py
+    ├── add_expense.py
+    ├── expenses.py
+    ├── categories.py
+    ├── add_category.py
+    └── charts.py
 ```
+
+*Note: This structure represents the intended organization of the project. Adjust it if your actual repository contains additional files or folders.*
 
 ## Installation and Setup
 
-**1. Clone the repository**
+Follow these steps to run the project on your local machine.
+
+### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/ranvirCodes/Expense-Tracker-Dashboard.git
+git clone https://github.com/ranvirCodes/Expense-Tracker.git
 ```
 
-**2. Open the project directory**
+### 2. Navigate to the Project Directory
 
 ```bash
-cd Expense-Tracker-Dashboard
+cd Expense-Tracker
 ```
 
-**3. Create a virtual environment (optional but recommended)**
+### 3. Create a Virtual Environment
 
 ```bash
 python -m venv venv
 ```
 
-Activate it on Windows:
+### 4. Activate the Virtual Environment
+
+For Windows:
 
 ```bash
 venv\Scripts\activate
 ```
 
-**4. Install the required dependencies**
+### 5. Install Dependencies
 
 ```bash
-pip install streamlit pandas plotly python-dotenv
+pip install -r requirements.txt
 ```
 
-Install any additional packages required by the project.
+### 6. Configure Environment Variables
 
-**5. Configure environment variables**
+Create a `.env` file in the project root directory using `.env.example` as a reference.
 
-Create your `.env` file using `.env.example` and add the required configuration values.
+Add the required configuration values:
 
-**6. Run the application**
+```env
+EMAIL_SENDER=your_email@gmail.com
+EMAIL_PASSWORD=your_email_app_password
+SMTP_SERVER=smtp.gmail.com
+SMTP_PORT=587
+DEBUG=false
+```
+
+**Important:** Replace the example values with your own configuration. Never upload your actual `.env` file, email password, or other sensitive credentials to GitHub.
+
+### 7. Run the Application
 
 ```bash
 streamlit run app.py
@@ -98,20 +120,47 @@ The application will open in your default web browser.
 
 ## Database
 
-The application uses SQLite to store user information, expense records, and expense categories.
+The application uses **SQLite** for database management.
+
+It stores application data such as:
+
+- User information
+- Expense records
+- Expense categories
 
 ## Security
 
-- Password hashing is used for password protection.
-- Environment variables are used for sensitive configuration.
-- Input validation is implemented to improve data reliability.
+The project includes security-related features such as:
+
+- Password hashing for password protection.
+- Environment variables for sensitive configuration.
+- Input validation to improve data reliability.
+- Email-related functionality for account operations.
+
+Sensitive information such as passwords and email credentials should never be committed to the public repository.
+
+## Deployment
+
+The application can be deployed using **Streamlit Community Cloud**.
+
+For deployment:
+
+1. Push the project files to GitHub.
+2. Open Streamlit Community Cloud.
+3. Connect your GitHub account.
+4. Select the `Expense-Tracker` repository.
+5. Select the `main` branch.
+6. Set `app.py` as the main application file.
+7. Configure the required secrets in the Streamlit Cloud settings.
+8. Deploy the application.
 
 ## Future Improvements
 
 - Cloud database integration.
 - Advanced financial reports.
 - Monthly budget planning.
-- Deployment as an online application.
+- Improved data visualization.
+- Additional expense analysis features.
 
 ## Author
 
